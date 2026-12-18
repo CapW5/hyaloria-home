@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="HYALORIA 个人主页，访问 HYALORIA API 平台，或在抖音、微信公众号和小红书找到我。">
+  <meta name="referrer" content="no-referrer">
+  <title>HYALORIA · 个人主页</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="home.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+    </symbol>
+    <symbol id="share" viewBox="0 0 24 24">
+      <circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/>
+      <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.25" ry="9.8"/><path d="M2.5 12h19"/>
+    </symbol>
+    <symbol id="scan" viewBox="0 0 24 24">
+      <path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18"/>
+    </symbol>
+    <symbol id="note" viewBox="0 0 32 32">
+      <path d="M17 3h4.7a7.7 7.7 0 0 0 7.2 7.3v4.8a12 12 0 0 1-7.2-2.4v9a8.7 8.7 0 1 1-10.1-8.6V18a3.95 3.95 0 1 0 5.4 3.7Z"/>
+    </symbol>
+  </svg>
+  <main>
+    <div class="sky" aria-hidden="true">
+      <img src="assets/orbit.webp" width="2024" height="777" alt="" fetchpriority="high">
+    </div>
+    <header class="topbar">
+      <img class="mark" src="assets/mark.svg" width="70" height="47" alt="">
+      <button type="button" class="pill share" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#share"/></svg>分享主页
+      </button>
+    </header>
+    <section class="intro" aria-labelledby="name">
+      <p>你好，我是</p>
+      <h1 id="name">
+        <span class="visually-hidden">HYALORIA</span>
+        <svg viewBox="0 0 632 72" class="wordmark" aria-hidden="true">
+          <defs>
+            <linearGradient id="silver" x1="0" y1="0" x2="0.16" y2="1">
+              <stop stop-color="#fff"/><stop offset=".56" stop-color="#f6f6f7"/><stop offset="1" stop-color="#c9cad0"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#silver)">
+            <path d="M0 3h9v28h47V3h9v66h-9V39H9v30H0z"/>
+            <path d="M82 3h11l25 30 25-30h11l-31.5 38v28h-9V41z"/>
+            <path id="letter-a" d="M154 69 190 3h9l36 66h-10L194.5 12 164 69zm29.5-14 4-7H218l4 7Z"/>
+            <path d="M254 3h9v58h47v8h-56z"/>
+            <path fill-rule="evenodd" d="M364 1C341 1 326 15 326 36s15 35 38 35 38-14 38-35S387 1 364 1zm0 8c17 0 29 10.5 29 27s-12 27-29 27-29-10.5-29-27S347 9 364 9Z"/>
+            <path d="M425 3h40c15 0 24 7 24 20 0 11.4-6.7 18.3-19 20l22 26h-11.5l-21.3-25.5H434V69h-9zm9 8v24.5h31c9.7 0 15-4.1 15-12.5 0-8-5.4-12-15-12z" fill-rule="evenodd"/>
+            <path d="M518 3h9v66h-9z"/>
+            <use href="#letter-a" x="397"/>
+          </g>
+        </svg>
+      </h1>
+      <a class="pill api" href="https://api.hyaloria.cn/" target="_blank" rel="noopener noreferrer" aria-label="访问 HYALORIA API 平台，在新标签页打开">
+        <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>访问 API 平台
+      </a>
+    </section>
+    <section class="socials" aria-label="在社交平台关注我">
+      <a class="channel" href="assets/douyin.jpg" data-platform="douyin" aria-label="放大抖音码">
+        <span class="platform">
+          <svg class="brand" viewBox="0 0 36 36" aria-hidden="true">
+            <use href="#note" x="-1.5" y="-1" fill="#27f1ee"/>
+            <use href="#note" x="1.5" y="1" fill="#ff245d"/>
+            <use href="#note" fill="#fff"/>
+          </svg>
+          <span>抖音</span>
+        </span>
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span>查看二维码</span></span>
+        <span class="code douyin"><img src="assets/douyin.jpg" alt="HYALORIA 抖音码，抖音号 55361676700"></span>
+      </a>
+      <a class="channel" href="assets/wechat.jpg" data-platform="wechat" aria-label="放大微信公众号二维码">
+        <span class="platform">
+          <svg class="brand wechat-icon" viewBox="0 0 38 34" aria-hidden="true">
+            <path fill="#1fd66f" d="M24.8 10C22.9 5.4 18.3 3 13.2 3 6.2 3 1 7.7 1 13.4c0 3.1 1.6 6 4.5 8l-1 4.1 4.4-2.4c1.4.4 2.7.7 4 .7a11 11 0 0 1-.5-3.3c0-5.9 5.7-10.5 12.4-10.5Z"/>
+            <path fill="#1fd66f" d="M25 11.4c6.4 0 11.5 4.2 11.5 9.4 0 2.9-1.6 5.6-4.2 7.3l.9 3.8-4-2.2c-1.3.4-2.7.6-4.2.6-6.2 0-11.2-4.2-11.2-9.5s5-9.4 11.2-9.4Z"/>
+            <g fill="#071d12"><circle cx="9" cy="10.5" r="1.55"/><circle cx="17.1" cy="10.5" r="1.55"/><circle cx="21.4" cy="18.5" r="1.4"/><circle cx="28.7" cy="18.5" r="1.4"/></g>
+          </svg>
+          <span>微信公众号</span>
+        </span>
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span>查看二维码</span></span>
+        <span class="code wechat"><img src="assets/wechat.jpg" alt="HYALORIA 微信公众号二维码"></span>
+      </a>
+      <a class="channel" href="assets/rednote.png" data-platform="rednote" aria-label="放大小红书二维码">
+        <span class="platform">
+          <span class="brand red-icon" aria-hidden="true"><span>小红书</span></span>
+          <span>小红书</span>
+        </span>
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span>查看二维码</span></span>
+        <span class="code rednote"><img src="assets/rednote.png" alt="小红书个人主页二维码"></span>
+      </a>
+    </section>
+    <p class="hint"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>点击二维码可放大或保存</p>
+  </main>
+  <dialog aria-labelledby="dialog-title" aria-describedby="instructions">
+    <button type="button" class="dismiss" aria-label="关闭" autofocus>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 id="dialog-title"></h2>
+    <div class="preview"></div>
+    <p id="instructions"></p>
+    <div class="actions">
+      <a class="pill save" download>保存原图</a>
+      <button type="button" class="pill copy-id" hidden>复制抖音号</button>
+      <a class="pill profile" target="_blank" rel="noopener noreferrer" hidden>打开小红书主页</a>
+    </div>
+    <div class="notice" role="status"></div>
+  </dialog>
+  <div class="notice" role="status"></div>
+</body>
+</html>
