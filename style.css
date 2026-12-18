@@ -76,6 +76,15 @@ main {
   padding-bottom: 2.5rem;
 }
 .intro p { color: #cdced2; font-size: 1.06rem; letter-spacing: .17em; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro > p {
+    animation: greeting-rise 1.3s cubic-bezier(.25, .65, .3, 1) 80ms backwards;
+  }
+  @keyframes greeting-rise {
+    from { opacity: 0; transform: translateY(1em); filter: blur(.34em); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+}
 h1 { width: min(49%, 32rem); margin: 1.18rem 0 2.25rem; }
 .wordmark { display: block; width: 100%; }
 .api, .save {
