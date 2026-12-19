@@ -63,21 +63,34 @@ modal.addEventListener('close', () => {
   modal.querySelector('.preview').replaceChildren();
 });
 
-for (const channel of document.querySelectorAll('.channel')) {
-  channel.addEventListener('click', (event) => {
-    if (!modal.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const key = channel.dataset.platform;
-    const { name, hint } = platforms[key];
-    for (const notice of notices) notice.textContent = '';
-    modal.querySelector('h2').textContent = name;
-    modal.querySelector('#instructions').textContent = hint;
-    modal.querySelector('.preview').replaceChildren(channel.querySelector('.code').cloneNode(true));
-    save.href = channel.href;
-    save.download = 'HYALORIA-' + name + '.' + channel.href.split('.').pop();
-    profile.hidden = key !== 'rednote';
-    copyButton.hidden = key !== 'douyin';
-    modal.showModal();
-    modal.scrollTop = 0;
-  });
+function showCode(channel) {
+  const preview = channel.querySelector('.code').cloneNode(true);
+  modal.querySelector('.preview').replaceChildren(preview);
+  // Keep the embedded code visible on slow connections and if the full file fails.
+  const original = new Image();
+  original.alt = preview.querySelector('img').alt;
+  original.onload = () => {
+    if (preview.isConnected) preview.replaceChildren(original);
+  };
+  original.src = channel.href;
 }
+
+// Bind before the images arrive so sharing and completed cards work immediately.
+document.querySelector('main').addEventListener('click', (event) => {
+  const channel = event.target.closest('.channel');
+  if (!channel || !modal.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!channel.querySelector('.code img')) return;
+  event.preventDefault();
+  const key = channel.dataset.platform;
+  const { name, hint } = platforms[key];
+  for (const notice of notices) notice.textContent = '';
+  modal.querySelector('h2').textContent = name;
+  modal.querySelector('#instructions').textContent = hint;
+  showCode(channel);
+  save.href = channel.href;
+  save.download = 'HYALORIA-' + name + '.' + channel.href.split('.').pop();
+  profile.hidden = key !== 'rednote';
+  copyButton.hidden = key !== 'douyin';
+  modal.showModal();
+  modal.scrollTop = 0;
+});

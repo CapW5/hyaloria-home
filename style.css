@@ -78,20 +78,19 @@ main {
 .intro p { color: #cdced2; font-size: 1.06rem; letter-spacing: .17em; }
 @media (prefers-reduced-motion: no-preference) {
   .share, .intro > *, .channel, .hint {
-    animation: soft-rise 1.3s cubic-bezier(.25, .65, .3, 1) var(--rise-delay, 80ms) backwards;
+    animation: soft-rise .82s cubic-bezier(.22, .7, .3, 1) var(--rise-delay, 0ms) backwards;
   }
-  .share { --rise-delay: 20ms; }
-  .intro h1 { --rise-delay: 140ms; }
-  .api { --rise-delay: 200ms; }
-  .channel:nth-child(1) { --rise-delay: 250ms; }
-  .channel:nth-child(2) { --rise-delay: 300ms; }
-  .channel:nth-child(3) { --rise-delay: 350ms; }
-  .hint { --rise-delay: 400ms; }
-  :is(.share, .api, .channel):focus-visible { animation-delay: -1.3s; }
+  .intro h1 { --rise-delay: 35ms; }
+  .api { --rise-delay: 70ms; }
+  .channel:nth-child(1) { --rise-delay: 95ms; }
+  .channel:nth-child(2) { --rise-delay: 120ms; }
+  .channel:nth-child(3) { --rise-delay: 145ms; }
+  .hint { --rise-delay: 170ms; }
+  :is(.share, .api, .channel):focus-visible { animation-delay: -.82s; }
 
   /* Keep the entrance independent of the card's hover transform. */
   @keyframes soft-rise {
-    from { opacity: 0; translate: 0 min(1em, 1.06rem); filter: blur(min(.34em, .36rem)); }
+    from { opacity: 0; translate: 0 .8rem; filter: blur(var(--softness, 3px)); }
     to   { opacity: 1; translate: 0 0; filter: blur(0); }
   }
 }
@@ -121,7 +120,7 @@ h1 { width: min(49%, 32rem); margin: 1.18rem 0 2.25rem; }
   border: 1px solid #ffffff2b;
   border-radius: 1.5rem;
   background: linear-gradient(150deg, #ffffff0d, #ffffff02 80%), #0b0b0dd9;
-  backdrop-filter: blur(14px);
+  --softness: 1.5px;
   transition: border-color .22s, background-color .22s, transform .22s;
 }
 .platform { gap: .7rem; font-weight: 550; font-size: 1.1rem; letter-spacing: .045em; }
@@ -158,22 +157,28 @@ h1 { width: min(49%, 32rem); margin: 1.18rem 0 2.25rem; }
   margin-top: clamp(1.35rem, 3svh, 2rem);
   width: min(84%, clamp(10.75rem, 22svh, 13rem));
 }
-.code img { position: absolute; display: block; left: 50%; top: 50%; height: auto; }
-/* These viewports use the original artwork. Long pressing or saving keeps the full file. */
+.code img { position: absolute; display: block; left: 50%; top: 50%; height: auto; transform: translate(-50%, -50%); }
 .douyin img {
+  width: 102.66%;
+  --holes: radial-gradient(ellipse 48.9% 48.9% at 50% 50%, black 99%, transparent 100%),
+           radial-gradient(ellipse 11.52% 11.52% at 80.5% 19.63%, black 99%, transparent 100%);
+  -webkit-mask-image: var(--holes);
+  mask-image: var(--holes);
+}
+.wechat img { width: 95.68%; }
+.rednote img { width: 89%; }
+/* Keep the poster framing for full files, including older cached HTML. */
+.douyin img:not([src^="data:"]) {
   width: 161%;
   transform: translate(-50%, -35.73%);
   --holes: radial-gradient(ellipse 31.2% 20.85% at 50% 35.73%, black 99%, transparent 100%),
            radial-gradient(ellipse 7.35% 4.92% at 69.5% 22.77%, black 99%, transparent 100%);
-  -webkit-mask-image: var(--holes);
-  mask-image: var(--holes);
 }
-.wechat img {
+.wechat img:not([src^="data:"]) {
   width: 149%;
   transform: translate(-50%, -39.69%);
   clip-path: inset(11% 18.4% 31.8%);
 }
-.rednote img { width: 89%; transform: translate(-50%, -50%); }
 .hint {
   margin-top: 1.8rem;
   color: #98989e;
