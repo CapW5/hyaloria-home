@@ -77,12 +77,22 @@ main {
 }
 .intro p { color: #cdced2; font-size: 1.06rem; letter-spacing: .17em; }
 @media (prefers-reduced-motion: no-preference) {
-  .intro > p {
-    animation: greeting-rise 1.3s cubic-bezier(.25, .65, .3, 1) 80ms backwards;
+  .share, .intro > *, .channel, .hint {
+    animation: soft-rise 1.3s cubic-bezier(.25, .65, .3, 1) var(--rise-delay, 80ms) backwards;
   }
-  @keyframes greeting-rise {
-    from { opacity: 0; transform: translateY(1em); filter: blur(.34em); }
-    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+  .share { --rise-delay: 20ms; }
+  .intro h1 { --rise-delay: 140ms; }
+  .api { --rise-delay: 200ms; }
+  .channel:nth-child(1) { --rise-delay: 250ms; }
+  .channel:nth-child(2) { --rise-delay: 300ms; }
+  .channel:nth-child(3) { --rise-delay: 350ms; }
+  .hint { --rise-delay: 400ms; }
+  :is(.share, .api, .channel):focus-visible { animation-delay: -1.3s; }
+
+  /* Keep the entrance independent of the card's hover transform. */
+  @keyframes soft-rise {
+    from { opacity: 0; translate: 0 min(1em, 1.06rem); filter: blur(min(.34em, .36rem)); }
+    to   { opacity: 1; translate: 0 0; filter: blur(0); }
   }
 }
 h1 { width: min(49%, 32rem); margin: 1.18rem 0 2.25rem; }
